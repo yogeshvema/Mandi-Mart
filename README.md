@@ -1,2 +1,3 @@
 # MandiMart
-Author- Siddhi, Himesh, Aditi, Yogesh
+Author- Siddhi, Himesh, Aditi, Yogesh & Yogesh.
+

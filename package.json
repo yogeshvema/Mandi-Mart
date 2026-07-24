@@ -4,11 +4,9 @@
   "description": "Author- Siddhi, Himesh, Aditi",
   "main": "index.js",
   "scripts": {
-  "start": "node app.js",
-  "test": "echo \"Error: no test specified\" && exit 1"},
-   "repository": 
-   
-  {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/Siddhipogakwar123/MandiMart.git"
   },
@@ -21,7 +19,9 @@
   },
   "homepage": "https://github.com/Siddhipogakwar123/MandiMart#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "ejs": "^3.1.10",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-session": "^1.19.0"
   }
 }
