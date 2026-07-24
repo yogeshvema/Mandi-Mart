@@ -4,9 +4,11 @@
   "description": "Author- Siddhi, Himesh, Aditi",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
+  "start": "node app.js",
+  "test": "echo \"Error: no test specified\" && exit 1"},
+   "repository": 
+   
+  {
     "type": "git",
     "url": "git+https://github.com/Siddhipogakwar123/MandiMart.git"
   },
