@@ -13,17 +13,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: "mandimart-dev-secret", // TODO: move to an env variable before deploying
+  secret: "mandimart-dev-secret", 
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 1000 * 60 * 60 * 24 } // 1 day
+  cookie: { maxAge: 1000 * 60 * 60 * 24 } 
 }));
 
-app.use(attachUser); // makes `currentUser` available in every view
+app.use(attachUser); 
 
-// Data Loading
-
-// Load users from file or create empty array
 let users = [];
 const USERS_FILE = path.join(__dirname, 'data', 'users.json');
 
@@ -37,13 +34,13 @@ function saveUsers() {
   fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), 'utf8');
 }
 
-// Load favorites from file — now stored per user: { [userId]: [productIds] }
+
 let favoritesMap = {};
 const FAVORITES_FILE = path.join(__dirname, 'data', 'favorites.json');
 
 try {
   const raw = JSON.parse(fs.readFileSync(FAVORITES_FILE, 'utf8'));
-  // Support old format (array) by resetting to new format
+  
   if (Array.isArray(raw)) {
     favoritesMap = {};
   } else {
@@ -65,8 +62,8 @@ function isUserFavorite(userId, productId) {
   return getUserFavorites(userId).includes(productId);
 }
 
-// --------------- Flash message helper ---------------
-// Simple flash messages via session
+
+
 app.use((req, res, next) => {
   res.locals.flash = req.session.flash || null;
   delete req.session.flash;
@@ -77,7 +74,7 @@ function setFlash(req, type, message) {
   req.session.flash = { type, message };
 }
 
-// --------------- Auth routes ---------------
+
 
 app.get('/signup', (req, res) => {
   if (req.session.user) return res.redirect('/profile');
@@ -113,7 +110,7 @@ app.post('/signup', async (req, res) => {
   users.push(newUser);
   saveUsers();
 
-  // Log them in immediately after signup
+  
   req.session.user = { id: newUser.id, name: newUser.name, email: newUser.email };
   setFlash(req, 'success', 'Welcome to MandiMart!');
   res.redirect('/profile');
@@ -148,24 +145,24 @@ app.post('/logout', (req, res) => {
   });
 });
 
-// --------------- Home ---------------
+
 
 app.get('/', (req, res) => {
-  // Get available products (not purchased), sorted newest first
+  
   const products = allProducts
     .filter(p => p.purchaseBy === "-1")
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  // Get unique categories
+  
   const categories = [...new Set(allProducts.map(p => p.category))].sort();
 
-  // Get user's favorites
+  
   const userFavs = req.session.user ? getUserFavorites(req.session.user.id) : [];
 
   res.render("home", { products, categories, userFavs });
 });
 
-// --------------- Product Detail ---------------
+
 
 app.get('/product/:id', (req, res) => {
   const product = allProducts.find(p => p.id === req.params.id);
@@ -174,20 +171,20 @@ app.get('/product/:id', (req, res) => {
     return res.redirect('/');
   }
 
-  // Find the seller
+  
   const seller = users.find(u => u.id === product.userId);
   const sellerName = seller ? seller.name : 'Unknown Seller';
 
-  // Check if current user has favorited this product
+  
   const isFav = req.session.user ? isUserFavorite(req.session.user.id, product.id) : false;
 
-  // Check if current user owns this product
+  
   const isOwner = req.session.user ? req.session.user.id === product.userId : false;
 
   res.render('product_detail', { product, sellerName, isFav, isOwner });
 });
 
-// --------------- Favourites ---------------
+
 
 app.get('/favourites', requireAuth, (req, res) => {
   const userId = req.session.user.id;
@@ -223,7 +220,7 @@ app.post('/toggle-favorite', requireAuthAPI, (req, res) => {
   }
 });
 
-// --------------- Profile ---------------
+
 
 app.get('/profile', requireAuth, (req, res) => {
   const sessionUser = req.session.user;
@@ -256,11 +253,11 @@ app.post('/update-profile', requireAuth, (req, res) => {
   if (phone !== undefined) user.phone = phone.trim();
   if (address !== undefined) user.address = address.trim();
 
-  // Update session data too
+  
   req.session.user.name = user.name;
   saveUsers();
 
-  // If JSON request, respond with JSON
+  
   if (req.headers['content-type'] === 'application/json') {
     return res.json({ success: true, message: 'Profile updated.' });
   }
@@ -269,7 +266,7 @@ app.post('/update-profile', requireAuth, (req, res) => {
   res.redirect('/profile');
 });
 
-// --------------- My Products ---------------
+
 
 app.get('/my_products', requireAuth, (req, res) => {
   const currentUserId = req.session.user.id;
@@ -315,7 +312,7 @@ app.post('/delete-product/:id', requireAuth, (req, res) => {
   res.json({ success: true, message: 'Product deleted.' });
 });
 
-// --------------- Buy ---------------
+
 
 app.post('/buy/:id', requireAuth, (req, res) => {
   const productId = req.params.id;
@@ -338,7 +335,7 @@ app.post('/buy/:id', requireAuth, (req, res) => {
   res.json({ success: true, message: 'Purchase successful!' });
 });
 
-// --------------- My Purchases ---------------
+
 
 app.get('/my_purchases', requireAuth, (req, res) => {
   const currentUserId = req.session.user.id;
@@ -346,7 +343,7 @@ app.get('/my_purchases', requireAuth, (req, res) => {
   res.render('my_purchases', { products: purchasedProducts });
 });
 
-// --------------- Search API ---------------
+
 
 app.get('/api/search', (req, res) => {
   const query = (req.query.q || '').toLowerCase().trim();
@@ -364,9 +361,9 @@ app.get('/api/search', (req, res) => {
   res.json({ products: results });
 });
 
-// --------------- Start Server ---------------
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`MandiMart running at http://localhost:${PORT}`);
+  console.log(`MandiMart running at http:
 });

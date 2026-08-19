@@ -2,7 +2,7 @@
  * MandiMart — Client-side interactions
  */
 
-// --- 1. Toast Notification System ---
+
 function showToast(message, type = 'success') {
   let container = document.getElementById('toast-container');
   if (!container) {
@@ -22,7 +22,7 @@ function showToast(message, type = 'success') {
   }, 3000);
 }
 
-// --- 2. Modal System ---
+
 function openModal(modalId) {
   const modal = document.getElementById(modalId);
   if (modal) {
@@ -55,14 +55,14 @@ function initModals() {
   });
 }
 
-// --- 3. Favourite Toggle ---
+
 async function toggleFavorite(productId, button) {
   const wasActive = button.classList.contains('card__fav-btn--active');
 
-  // Optimistic update
+  
   button.classList.toggle('card__fav-btn--active');
 
-  // Update text if on detail page
+  
   const textEl = button.querySelector('.fav-text');
   if (textEl) textEl.textContent = wasActive ? 'Save' : 'Saved';
 
@@ -76,14 +76,14 @@ async function toggleFavorite(productId, button) {
     if (!res.ok) throw new Error('Failed');
     showToast(wasActive ? 'Removed from favourites' : 'Added to favourites');
   } catch (err) {
-    // Revert
+    
     button.classList.toggle('card__fav-btn--active');
     if (textEl) textEl.textContent = wasActive ? 'Saved' : 'Save';
     showToast('Could not update favourites', 'error');
   }
 }
 
-// --- 4. Search + Category Filtering ---
+
 let searchTerm = '';
 let activeCategory = 'all';
 
@@ -145,7 +145,7 @@ function initCategoryChips() {
   });
 }
 
-// --- 5. Card Entrance Animation ---
+
 function initCardAnimations() {
   const cards = document.querySelectorAll('.card');
   if (!cards.length) return;
@@ -169,7 +169,7 @@ function initCardAnimations() {
   }
 }
 
-// --- 6. Delete Product ---
+
 async function deleteProduct(productId) {
   if (!confirm('Delete this listing? This cannot be undone.')) return;
 
@@ -177,7 +177,7 @@ async function deleteProduct(productId) {
     const res = await fetch(`/delete-product/${productId}`, { method: 'POST' });
     if (!res.ok) throw new Error('Delete failed');
 
-    // Remove card with animation
+    
     const card = document.querySelector(`.card[data-product-id="${productId}"]`);
     if (card) {
       card.style.transition = 'opacity 0.3s, transform 0.3s';
@@ -185,7 +185,7 @@ async function deleteProduct(productId) {
       card.style.transform = 'scale(0.95)';
       setTimeout(() => card.remove(), 300);
     } else {
-      // On detail page, redirect to my products
+      
       window.location.href = '/my_products';
       return;
     }
@@ -196,7 +196,7 @@ async function deleteProduct(productId) {
   }
 }
 
-// --- 7. Buy Product ---
+
 async function buyProduct(productId) {
   if (!confirm('Confirm purchase of this item?')) return;
 
@@ -209,14 +209,14 @@ async function buyProduct(productId) {
 
     showToast('Purchase successful! 🎉');
 
-    // Reload after short delay so user sees the toast
+    
     setTimeout(() => window.location.reload(), 1200);
   } catch (err) {
     showToast(err.message || 'Error purchasing product', 'error');
   }
 }
 
-// --- 8. Navbar scroll shadow ---
+
 function initNavbarScroll() {
   const nav = document.getElementById('main-navbar');
   if (!nav) return;
@@ -233,7 +233,7 @@ function initNavbarScroll() {
   handleScroll();
 }
 
-// --- 9. Mobile Menu ---
+
 function initMobileMenu() {
   const toggle = document.getElementById('mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
@@ -246,7 +246,7 @@ function initMobileMenu() {
     document.body.style.overflow = isOpen ? '' : 'hidden';
   });
 
-  // Close when clicking a link
+  
   menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       menu.classList.remove('mobile-menu--open');
@@ -256,7 +256,7 @@ function initMobileMenu() {
   });
 }
 
-// --- 10. Init ---
+
 document.addEventListener('DOMContentLoaded', () => {
   initSearch();
   initCategoryChips();
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarScroll();
   initMobileMenu();
 
-  // Expose for inline handlers
+  
   window.showToast = showToast;
   window.openModal = openModal;
   window.closeModal = closeModal;

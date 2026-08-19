@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Siddhipogakwar123/MandiMart.git"
+    "url": "git+https://github.com/yogeshvema/Mandi-Mart.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Siddhipogakwar123/MandiMart/issues"
+    "url": "https://github.com/yogeshvema/Mandi-Mart/issues"
   },
-  "homepage": "https://github.com/Siddhipogakwar123/MandiMart#readme",
+  "homepage": "https://github.com/yogeshvema/Mandi-Mart#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "ejs": "^3.1.10",
