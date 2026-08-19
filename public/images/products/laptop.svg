@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(200, 20%, 92%)"/>
+  <g stroke="hsl(200, 35%, 32%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Screen Lid -->
+    <rect x="130" y="70" width="140" height="100" rx="8" fill="hsl(200, 20%, 96%)"/>
+    <!-- Inner Display -->
+    <rect x="140" y="81" width="120" height="79" rx="4" fill="hsl(200, 20%, 88%)"/>
+    <!-- Webcam -->
+    <circle cx="200" cy="75.5" r="1.5" fill="hsl(200, 35%, 32%)"/>
+    <!-- Laptop Base -->
+    <path d="M 100 182 L 126 170 H 274 L 300 182 Q 303 189 292 189 H 108 Q 97 189 100 182 Z" fill="hsl(200, 20%, 96%)"/>
+    <!-- Trackpad & Front Notch -->
+    <rect x="182" y="174" width="36" height="10" rx="2.5" stroke-width="2"/>
+    <line x1="188" y1="189" x2="212" y2="189" stroke-width="2.5"/>
+  </g>
+</svg>

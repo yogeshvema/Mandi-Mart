@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(30, 25%, 92%)"/>
+  <g stroke="hsl(30, 40%, 32%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Calculator Body -->
+    <rect x="145" y="55" width="110" height="190" rx="16" fill="hsl(30, 25%, 96%)"/>
+    <!-- Screen Display -->
+    <rect x="158" y="72" width="84" height="38" rx="6" fill="hsl(30, 20%, 88%)"/>
+    <!-- Solar Cells -->
+    <rect x="165" y="80" width="30" height="8" rx="2" stroke-width="1.5"/>
+    <line x1="175" y1="80" x2="175" y2="88" stroke-width="1.5"/>
+    <line x1="185" y1="80" x2="185" y2="88" stroke-width="1.5"/>
+    <!-- Screen Value Line -->
+    <line x1="210" y1="98" x2="234" y2="98" stroke-width="2"/>
+    <!-- Keypad Grid -->
+    <!-- Row 1 -->
+    <rect x="158" y="122" width="22" height="20" rx="5"/>
+    <rect x="189" y="122" width="22" height="20" rx="5"/>
+    <rect x="220" y="122" width="22" height="20" rx="5"/>
+    <!-- Row 2 -->
+    <rect x="158" y="150" width="22" height="20" rx="5"/>
+    <rect x="189" y="150" width="22" height="20" rx="5"/>
+    <rect x="220" y="150" width="22" height="20" rx="5"/>
+    <!-- Row 3 -->
+    <rect x="158" y="178" width="22" height="20" rx="5"/>
+    <rect x="189" y="178" width="22" height="20" rx="5"/>
+    <rect x="220" y="178" width="22" height="20" rx="5"/>
+    <!-- Row 4 -->
+    <rect x="158" y="206" width="22" height="20" rx="5"/>
+    <rect x="189" y="206" width="22" height="20" rx="5"/>
+    <rect x="220" y="206" width="22" height="20" rx="5" fill="hsl(30, 35%, 85%)"/>
+    <!-- Equals Sign inside last button -->
+    <line x1="226" y1="214" x2="236" y2="214" stroke-width="2"/>
+    <line x1="226" y1="218" x2="236" y2="218" stroke-width="2"/>
+  </g>
+</svg>

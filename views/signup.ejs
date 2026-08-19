@@ -1,53 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('partials/header', { pageTitle: 'Sign up' }) %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - MandiMart</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>🏪 MandiMart</h1>
+    <p class="auth-subtitle">Create your account</p>
 
-<body>
-    <div class="w-full min-h-screen bg-zinc-900 flex items-center justify-center px-4">
-        <div class="w-full max-w-sm bg-zinc-800 rounded-lg shadow-lg p-8">
-            <h1 class="text-2xl font-bold text-white mb-1">MandiMart</h1>
-            <p class="text-zinc-400 mb-6">Create your account</p>
+    <% if (error) { %>
+    <div class="form-error-box"><%= error %></div>
+    <% } %>
 
-            <% if (typeof error !== 'undefined' && error) { %>
-                <div class="bg-red-500/10 border border-red-500 text-red-400 text-sm rounded-md px-3 py-2 mb-4">
-                    <%= error %>
-                </div>
-            <% } %>
+    <form method="POST" action="/signup">
+      <div class="form-group">
+        <label class="form-label" for="signup-name">Full Name</label>
+        <input type="text" name="name" id="signup-name" class="form-input" required autofocus placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signup-email">Email</label>
+        <input type="email" name="email" id="signup-email" class="form-input" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signup-password">Password</label>
+        <input type="password" name="password" id="signup-password" class="form-input" required minlength="6" placeholder="••••••••">
+        <span class="form-hint">At least 6 characters</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
 
-            <form method="POST" action="/signup" class="space-y-4">
-                <div>
-                    <label class="block text-sm text-zinc-300 mb-1">Name</label>
-                    <input type="text" name="name" required
-                        class="w-full px-3 py-2 rounded-md bg-zinc-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                    <label class="block text-sm text-zinc-300 mb-1">Email</label>
-                    <input type="email" name="email" required
-                        class="w-full px-3 py-2 rounded-md bg-zinc-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                    <label class="block text-sm text-zinc-300 mb-1">Password</label>
-                    <input type="password" name="password" required minlength="6"
-                        class="w-full px-3 py-2 rounded-md bg-zinc-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <button type="submit"
-                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition">
-                    Sign up
-                </button>
-            </form>
+    <p class="auth-footer">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</div>
 
-            <p class="text-zinc-400 text-sm mt-6 text-center">
-                Already have an account?
-                <a href="/login" class="text-blue-400 hover:underline">Log in</a>
-            </p>
-        </div>
-    </div>
-</body>
-
-</html>
+<%- include('partials/footer') %>

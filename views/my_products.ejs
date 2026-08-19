@@ -1,78 +1,89 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<%- include('partials/header', { pageTitle: 'My Products' }) %>
+<%- include('partials/navbar', { showSearch: false, activePage: 'products' }) %>
 
-<head>
-  <meta charset="UTF-8">
-  <title>My Products | MandiMart</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-
-<body class="bg-zinc-900 text-white min-h-screen">
-
-  <!-- Navbar -->
-  <!-- Navbar -->
-<nav class="fixed top-0 left-0 w-full bg-zinc-800 shadow-lg z-50">
-  <div class="w-full mx-auto px-4 py-3 flex items-center">
-    <div class="text-xl font-bold text-white">MandiMart</div>
-    <div class="flex-grow mx-12"></div>
-    <div class="flex items-center space-x-4 text-white">
-      <a href="/profile" class="hover:text-gray-300">Profile</a>
-      <a href="/" class="hover:text-gray-300">Home</a>
-      <button onclick="document.getElementById('productModal').classList.remove('hidden')" 
-              class="bg-green-600 hover:bg-green-500 px-3 py-1 rounded text-sm text-white">
-        Add Product
+<main class="page-content">
+  <div class="container">
+    <div class="flex-between page-title-bar">
+      <h1>My Listings</h1>
+      <button class="btn btn-primary" onclick="openModal('add-product-modal')">
+        + Add Product
       </button>
     </div>
+
+    <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <h3>No listings yet</h3>
+      <p>List your first product to start selling.</p>
+    </div>
+    <% } else { %>
+    <div class="grid-products" id="products-grid">
+      <% products.forEach(product => { %>
+        <div class="card" data-product-id="<%= product.id %>">
+          <a href="/product/<%= product.id %>" class="card__image-link">
+            <img src="<%= product.image || '/images/products/default.svg' %>" alt="<%= product.title %>" class="card__image" loading="lazy">
+          </a>
+          <% if (product.purchaseBy !== '-1') { %>
+            <span class="card__badge card__badge--sold">Sold</span>
+          <% } %>
+          <div class="card__body">
+            <p class="card__price">₹ <%= product.price.toLocaleString('en-IN') %></p>
+            <a href="/product/<%= product.id %>" class="card__title"><%= product.title %></a>
+            <div class="card__meta">
+              <span><%= product.category || '' %></span>
+              <span><%= product.createdAt ? new Date(product.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '' %></span>
+            </div>
+            <% if (product.purchaseBy === '-1') { %>
+            <button class="btn btn-danger btn-sm" style="margin-top: var(--space-3); width: 100%;" onclick="deleteProduct('<%= product.id %>')">Delete</button>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
   </div>
-</nav>
+</main>
 
 <!-- Add Product Modal -->
-<div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
-  <div class="bg-zinc-900 text-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
-    <button onclick="document.getElementById('productModal').classList.add('hidden')" 
-            class="absolute top-2 right-3 text-gray-400 hover:text-white text-xl">&times;</button>
-    <h2 class="text-xl font-bold mb-4">Add New Product</h2>
-    <form action="/add-product" method="POST" class="space-y-4">
-      <input name="title" type="text" placeholder="Product Title" required
-             class="w-full px-3 py-2 rounded bg-zinc-700 placeholder-gray-400 text-white">
-      <input name="price" type="number" placeholder="Price (₹)" required
-             class="w-full px-3 py-2 rounded bg-zinc-700 placeholder-gray-400 text-white">
-      <textarea name="description" rows="3" placeholder="Description" required
-                class="w-full px-3 py-2 rounded bg-zinc-700 placeholder-gray-400 text-white"></textarea>
-      <button type="submit" class="bg-green-600 hover:bg-green-500 px-4 py-2 rounded text-white w-full">
-        Submit
-      </button>
+<div class="modal" id="add-product-modal">
+  <div class="modal__overlay"></div>
+  <div class="modal__content">
+    <div class="flex-between" style="margin-bottom: var(--space-5);">
+      <h2 style="margin: 0; font-size: 1.15rem;">List a New Product</h2>
+      <button class="modal__close" onclick="closeModal('add-product-modal')">&times;</button>
+    </div>
+    <form action="/add-product" method="POST">
+      <div class="form-group">
+        <label class="form-label" for="title">Product Title</label>
+        <input type="text" name="title" id="title" class="form-input" required placeholder="e.g. iPhone 13, Textbook...">
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
+        <div class="form-group">
+          <label class="form-label" for="price">Price (₹)</label>
+          <input type="number" name="price" id="price" class="form-input" required min="1" placeholder="2000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="category">Category</label>
+          <select name="category" id="category" class="form-input">
+            <option value="Electronics">Electronics</option>
+            <option value="Books">Books</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Sports">Sports</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="location">Location</label>
+        <input type="text" name="location" id="location" class="form-input" placeholder="e.g. Hostel A, IIT Mandi">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="description">Description</label>
+        <textarea name="description" id="description" class="form-textarea" rows="3" placeholder="Describe the condition, what's included, etc."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">List Product</button>
     </form>
   </div>
 </div>
 
-
-  <!-- Content -->
-  <div class="pt-24 px-6">
-    <h1 class="text-2xl font-bold mb-6">📦 My Listings</h1>
-
-    <% if (products.length === 0) { %>
-      <p class="text-gray-400">You haven't listed any products yet.</p>
-    <% } else { %>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        <% products.forEach(product => { %>
-          <div class="group rounded-lg border border-gray-700 hover:border-zinc-400 bg-zinc-800 shadow-md overflow-hidden relative transition-transform duration-200 hover:scale-105">
-            <img src="<%= product.image %>" alt="Product Image" class="w-full h-48 object-cover" />
-            <div class="p-3 bg-zinc-700">
-              <p class="text-lg font-bold text-white">₹ <%= product.price %></p>
-              <p class="text-sm text-gray-300 line-clamp-1"><%= product.name %></p>
-              <div class="mt-1 flex justify-between text-xs text-gray-400">
-                <span><%= product.location %></span>
-                <span><%= product.createdAt.toDateString() %></span>
-              </div>
-            </div>
-          </div>
-        <% }) %>
-      </div>
-    <% } %>
-  </div>
-
-</body>
-
-</html>
+<%- include('partials/footer') %>

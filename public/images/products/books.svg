@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(10, 25%, 92%)"/>
+  <g stroke="hsl(10, 35%, 32%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Bookmark Ribbon from bottom book -->
+    <path d="M 205 210 L 205 234 L 213 227 L 221 234 L 221 210" fill="hsl(10, 35%, 85%)"/>
+
+    <!-- Bottom Book -->
+    <rect x="115" y="180" width="170" height="30" rx="4" fill="hsl(10, 25%, 96%)"/>
+    <line x1="129" y1="180" x2="129" y2="210"/>
+    <line x1="272" y1="185" x2="272" y2="205"/>
+    <line x1="272" y1="192" x2="281" y2="192" stroke-width="1.5"/>
+    <line x1="272" y1="198" x2="281" y2="198" stroke-width="1.5"/>
+
+    <!-- Middle Book -->
+    <rect x="125" y="148" width="150" height="28" rx="4" fill="hsl(10, 25%, 96%)"/>
+    <line x1="139" y1="148" x2="139" y2="176"/>
+    <line x1="263" y1="153" x2="263" y2="171"/>
+    <line x1="263" y1="162" x2="271" y2="162" stroke-width="1.5"/>
+
+    <!-- Top Book -->
+    <rect x="132" y="118" width="136" height="26" rx="4" fill="hsl(10, 25%, 96%)"/>
+    <line x1="145" y1="118" x2="145" y2="144"/>
+    <line x1="256" y1="123" x2="256" y2="139"/>
+
+    <!-- Reading Glasses on Top -->
+    <!-- Temples -->
+    <path d="M 167 101 L 150 82 Q 146 76 151 74" stroke-width="2"/>
+    <path d="M 233 101 L 250 82 Q 254 76 249 74" stroke-width="2"/>
+    <!-- Lenses -->
+    <circle cx="179" cy="101" r="13" fill="hsl(10, 20%, 90%)"/>
+    <circle cx="221" cy="101" r="13" fill="hsl(10, 20%, 90%)"/>
+    <!-- Bridge -->
+    <path d="M 192 99 Q 200 93 208 99"/>
+  </g>
+</svg>

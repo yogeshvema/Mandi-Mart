@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(25, 25%, 92%)"/>
+  <g stroke="hsl(25, 40%, 30%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Top and Bottom Plinths -->
+    <rect x="124" y="55" width="152" height="8" rx="3" fill="hsl(25, 25%, 96%)"/>
+    <rect x="124" y="225" width="152" height="8" rx="3" fill="hsl(25, 25%, 96%)"/>
+    
+    <!-- Shelf Uprights -->
+    <line x1="132" y1="63" x2="132" y2="225"/>
+    <line x1="268" y1="63" x2="268" y2="225"/>
+
+    <!-- Middle Shelves -->
+    <line x1="132" y1="112" x2="268" y2="112"/>
+    <line x1="132" y1="168" x2="268" y2="168"/>
+
+    <!-- Feet -->
+    <line x1="140" y1="233" x2="140" y2="243"/>
+    <line x1="260" y1="233" x2="260" y2="243"/>
+
+    <!-- Top Shelf Items -->
+    <rect x="142" y="68" width="12" height="44" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="156" y="64" width="14" height="48" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="172" y="71" width="13" height="41" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <!-- Leaning Book -->
+    <path d="M 188 112 L 204 74 L 214 78 L 198 112 Z" fill="hsl(25, 25%, 96%)"/>
+    <!-- Small Plant -->
+    <path d="M 238 97 L 240 112 H 256 L 258 97 Z" fill="hsl(25, 30%, 86%)"/>
+    <path d="M 248 97 Q 244 86 238 88 M 248 93 Q 251 82 258 84 M 248 97 V 85"/>
+
+    <!-- Middle Shelf Items -->
+    <rect x="142" y="125" width="15" height="43" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="159" y="120" width="13" height="48" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="174" y="128" width="16" height="40" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <!-- Stacked Books -->
+    <rect x="210" y="156" width="46" height="12" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="214" y="144" width="40" height="12" rx="2" fill="hsl(25, 25%, 96%)"/>
+
+    <!-- Bottom Shelf Items -->
+    <rect x="142" y="179" width="23" height="46" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <circle cx="153.5" cy="192" r="2.5" fill="hsl(25, 40%, 30%)"/>
+    <rect x="167" y="179" width="23" height="46" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <circle cx="178.5" cy="192" r="2.5" fill="hsl(25, 40%, 30%)"/>
+    <rect x="206" y="176" width="18" height="49" rx="2" fill="hsl(25, 25%, 96%)"/>
+    <rect x="226" y="180" width="26" height="45" rx="2" fill="hsl(25, 25%, 96%)"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 MandiMart &middot; Built by Siddhi, Himesh, Aditi, Yogesh &amp; Yogesh</p>
+    </div>
+</footer>
+<script src="/js/main.js"></script>
+<% if (typeof flash !== 'undefined' && flash) { %>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof showToast === 'function') {
+            showToast('<%= flash.message %>', '<%= flash.type %>');
+        }
+    });
+</script>
+<% } %>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(220, 20%, 92%)"/>
+  <g stroke="hsl(220, 25%, 35%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Side Buttons -->
+    <line x1="247.5" y1="98" x2="247.5" y2="122"/>
+    <line x1="152.5" y1="92" x2="152.5" y2="112"/>
+    <line x1="152.5" y1="120" x2="152.5" y2="140"/>
+    <!-- Outer Phone Body -->
+    <rect x="155" y="55" width="90" height="190" rx="18" fill="hsl(220, 20%, 96%)"/>
+    <!-- Screen -->
+    <rect x="163" y="75" width="74" height="145" rx="8" fill="hsl(220, 18%, 90%)"/>
+    <!-- Speaker / Camera -->
+    <line x1="188" y1="65" x2="212" y2="65"/>
+    <circle cx="180" cy="65" r="1.5" fill="hsl(220, 25%, 35%)"/>
+    <!-- Home Bar -->
+    <line x1="184" y1="233" x2="216" y2="233"/>
+  </g>
+</svg>

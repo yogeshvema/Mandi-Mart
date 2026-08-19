@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" rx="16" fill="hsl(170, 20%, 92%)"/>
+  <g stroke="hsl(170, 30%, 28%)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Motion Trail -->
+    <path d="M 226 170 Q 212 184 195 190" stroke-dasharray="3 4" stroke-opacity="0.5" stroke-width="2"/>
+
+    <!-- Shuttlecock (Birdie) -->
+    <!-- Feather Skirt -->
+    <path d="M 257 132 L 288 101 C 294 109 298 121 290 137 L 240 153 Z" fill="hsl(170, 20%, 96%)"/>
+    <!-- Feather Ribs -->
+    <line x1="254" y1="135" x2="285" y2="104" stroke-width="1.5"/>
+    <line x1="248" y1="141" x2="288" y2="117" stroke-width="1.5"/>
+    <line x1="242" y1="147" x2="286" y2="130" stroke-width="1.5"/>
+    <!-- Skirt Bands -->
+    <path d="M 250 139 Q 265 126 273 136" stroke-width="1.5"/>
+    <path d="M 258 131 Q 274 118 282 128" stroke-width="1.5"/>
+    <!-- Cork Base -->
+    <path d="M 238 155 C 232 149 232 140 238 134 C 244 128 253 128 259 134 L 238 155 Z" fill="hsl(170, 30%, 28%)"/>
+
+    <!-- Badminton Racket -->
+    <!-- Head Frame -->
+    <ellipse cx="155" cy="92" rx="38" ry="48" fill="hsl(170, 18%, 90%)"/>
+
+    <!-- String Grid -->
+    <g stroke-width="1.2" stroke-opacity="0.6">
+      <!-- Horizontal Strings -->
+      <line x1="135" y1="60" x2="175" y2="60"/>
+      <line x1="123" y1="73" x2="187" y2="73"/>
+      <line x1="118" y1="86" x2="192" y2="86"/>
+      <line x1="118" y1="99" x2="192" y2="99"/>
+      <line x1="123" y1="112" x2="187" y2="112"/>
+      <line x1="135" y1="125" x2="175" y2="125"/>
+      <!-- Vertical Strings -->
+      <line x1="130" y1="72" x2="130" y2="112"/>
+      <line x1="142" y1="54" x2="142" y2="130"/>
+      <line x1="155" y1="45" x2="155" y2="139"/>
+      <line x1="168" y1="54" x2="168" y2="130"/>
+      <line x1="180" y1="72" x2="180" y2="112"/>
+    </g>
+
+    <!-- Throat / T-Joint -->
+    <path d="M 149 138 L 155 148 L 161 138 Z" fill="hsl(170, 30%, 28%)"/>
+
+    <!-- Shaft -->
+    <line x1="155" y1="148" x2="155" y2="198" stroke-width="3"/>
+
+    <!-- Handle Grip -->
+    <rect x="149" y="198" width="12" height="52" rx="3" fill="hsl(170, 25%, 96%)"/>
+    <!-- Grip Tape Lines -->
+    <line x1="149" y1="208" x2="161" y2="213" stroke-width="1.5"/>
+    <line x1="149" y1="219" x2="161" y2="224" stroke-width="1.5"/>
+    <line x1="149" y1="230" x2="161" y2="235" stroke-width="1.5"/>
+    <line x1="149" y1="241" x2="161" y2="246" stroke-width="1.5"/>
+    <!-- Butt Cap -->
+    <rect x="147.5" y="246" width="15" height="6" rx="2" fill="hsl(170, 30%, 28%)"/>
+  </g>
+</svg>
